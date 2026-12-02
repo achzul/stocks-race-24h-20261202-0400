@@ -5,8 +5,8 @@ a multi-hour Donchian breakout rider. It buys when a symbol closes above its
 240-bar high with a positive 60-bar return, a non-negative 15-bar return and a
 non-negative 240-bar return; it scales in up to four tranches (an initial buy,
 a confirmation or pullback add, then pullback adds toward the breakout level);
-it exits in five partial take-profit stages (120/200/280/380/550 bps above the
-average cost) or in full on a stop-loss (-150 bps), a 150 bps trailing stop,
+it exits in five partial take-profit stages (180/300/420/550/750 bps above the
+average cost) or in full on a stop-loss (-150 bps), a 100 bps trailing stop,
 a breakdown below the 120-bar low, or after 360 bars. A fresh entry within
 240 bars of a full exit is half size. New buys are blocked while equity is
 more than 4% below its peak.
@@ -36,9 +36,9 @@ T1A = 175_000_000      # first tranche, quote units ($175)
 T1B = 125_000_000      # second tranche
 T2 = 125_000_000       # third tranche
 T3 = 75_000_000        # fourth tranche
-TP = (120, 200, 280, 380, 550)   # partial take-profit ladder, bps
+TP = (180, 300, 420, 550, 750)   # partial take-profit ladder, bps
 SL_BPS = 150           # stop-loss, bps below average cost
-TRAIL_BPS = 150        # trailing stop from the peak since entry, bps
+TRAIL_BPS = 100        # trailing stop from the peak since entry, bps
 TRAIL_MIN_PROFIT = 50  # trailing stop only arms above this profit, bps
 COOLDOWN = 10          # bars to wait after a full exit before re-entering
 MAX_HOLD = 360         # bars; then the position is sold in full
